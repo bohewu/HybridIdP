@@ -1180,7 +1180,7 @@ These checks do not establish real Redis outage/recovery or multi-node acceptanc
 
 ### Backend
 
--   **Framework**: ASP.NET Core .NET 10+
+-   **Framework**: ASP.NET Core 11 (.NET 11 SDK)
 -   **Database**: PostgreSQL 17
 -   **ORM**: Entity Framework Core 10
 -   **Authentication**: OpenIddict 7.x

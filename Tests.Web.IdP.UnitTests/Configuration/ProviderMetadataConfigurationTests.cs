@@ -2,6 +2,7 @@ using Core.Application;
 using Core.Application.Ports;
 using Infrastructure.Options;
 using Infrastructure.Services;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -49,6 +50,7 @@ public sealed class ProviderMetadataConfigurationTests
         var services = new ServiceCollection();
         services.AddSingleton(configuration as IConfiguration);
         services.AddSingleton(Mock.Of<IApplicationDbContext>());
+        services.AddSingleton<IDataProtectionProvider, EphemeralDataProtectionProvider>();
         services.AddCustomApplicationServices(configuration);
         using var provider = services.BuildServiceProvider();
         var options = provider.GetRequiredService<IOptions<ProviderMetadataRefreshOptions>>().Value;

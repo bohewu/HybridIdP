@@ -11,6 +11,8 @@ export default defineConfig({
     },
     test: {
         environment: 'happy-dom',
+        // Let happy-dom own storage before its browser globals are installed.
+        execArgv: ['--no-experimental-webstorage'],
         globals: true,
         watch: false,
         include: ['src/**/*.{test,spec}.{js,ts}']

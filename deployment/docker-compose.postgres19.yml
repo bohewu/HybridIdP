@@ -1,0 +1,11 @@
+# Opt in after following docs/POSTGRESQL_UPGRADE.md.
+services:
+  postgres-service:
+    image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+    environment:
+      PGDATA: /var/lib/postgresql/19/docker
+    volumes: !override
+      - postgres19-data:/var/lib/postgresql
+
+volumes:
+  postgres19-data:
