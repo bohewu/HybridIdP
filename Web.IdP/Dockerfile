@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
 
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS frontend-build
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS frontend-build
 
 WORKDIR /src/Web.IdP/ClientApp
 COPY Web.IdP/ClientApp/package.json Web.IdP/ClientApp/package-lock.json ./
@@ -13,7 +13,7 @@ COPY Web.IdP/Views/ /src/Web.IdP/Views/
 RUN npm run build
 RUN test -f /src/Web.IdP/wwwroot/dist/.vite/manifest.json
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb AS backend-publish
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS backend-publish
 
 WORKDIR /src
 COPY Core.Domain/Core.Domain.csproj Core.Domain/
@@ -30,7 +30,7 @@ RUN test -f /src/Web.IdP/wwwroot/dist/.vite/manifest.json
 
 RUN dotnet publish Web.IdP/Web.IdP.csproj -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:bfd912c83295ce66d4b706ebb8541b9f14259b0e76fbb88b2751f58ce2399d2e AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf AS final
 
 WORKDIR /app
 COPY --from=backend-publish /app/publish ./

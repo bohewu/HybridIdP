@@ -1,6 +1,6 @@
 # HybridAuth IdP
 
-A robust, enterprise-ready Identity Provider (IdP) built on .NET 10+ and OpenIddict, featuring a hybrid SSR (Razor Pages) and SPA (Vue.js) architecture.
+A robust, enterprise-ready Identity Provider (IdP) built on .NET 11 and OpenIddict, featuring a hybrid SSR (Razor Pages) and SPA (Vue.js) architecture.
 
 > [!CAUTION]
 > **SECURITY WARNING**: This project includes default development passwords (e.g., `YourStrong!Passw0rd`). **Never** use these in production. Always use Environment Variables or a Secret Manager to override sensitive settings.
@@ -62,7 +62,7 @@ Powered by **OpenIddict**:
 
 ## 🛠️ Tech Stack
 
-- **Backend**: .NET 10+, EF Core (SQL Server/PostgreSQL), OpenIddict, SignalR.
+- **Backend**: .NET 11, EF Core (SQL Server/PostgreSQL), OpenIddict, SignalR.
 - **Frontend**: Vue.js 3, Vite, Tailwind CSS, Headless UI.
 - **Testing**: xUnit, FluentAssertions, Playwright, Vitest.
 
@@ -71,7 +71,7 @@ Powered by **OpenIddict**:
 ## ⚡ Quick Start
 
 ### Development
-1. **Prerequisites**: Docker Desktop, .NET 10 SDK+.
+1. **Prerequisites**: Docker Desktop, .NET 11 SDK.
 2. **Run Infrastructure**:
    ```bash
    docker compose -f docker-compose.dev.yml up -d

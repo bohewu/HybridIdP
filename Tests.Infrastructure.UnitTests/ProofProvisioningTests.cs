@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -24,6 +25,9 @@ public sealed class ProofProvisioningTests : IDisposable
 {
     private readonly ApplicationDbContext _db = new(new DbContextOptionsBuilder<ApplicationDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+    private readonly ServiceProvider _identityServices = new ServiceCollection()
+        .AddSingleton<TimeProvider>(TimeProvider.System)
+        .BuildServiceProvider();
     private readonly UserManager<ApplicationUser> _users;
     private readonly JitProvisioningService _jit;
     private readonly Mock<IProofProvider> _proof = new();
@@ -210,7 +214,7 @@ public sealed class ProofProvisioningTests : IDisposable
         await db.Database.EnsureCreatedAsync();
         using var users = new UserManager<ApplicationUser>(new UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>(db),
             Options.Create(new IdentityOptions()), new PasswordHasher<ApplicationUser>(), [new UserValidator<ApplicationUser>()], [],
-            new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), null!, NullLogger<UserManager<ApplicationUser>>.Instance);
+            new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), _identityServices, NullLogger<UserManager<ApplicationUser>>.Instance);
         var policies = CreateNativeFields(db);
         var config = await policies.GetMappingsAsync();
         await policies.SetMappingsAsync(new(config.Revision, config.Mappings, config.FirstNameFallback,
@@ -231,7 +235,7 @@ public sealed class ProofProvisioningTests : IDisposable
                 .UseSqlite(connectionString).Options);
             using var writerUsers = new UserManager<ApplicationUser>(new UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>(writerDb),
                 Options.Create(new IdentityOptions()), new PasswordHasher<ApplicationUser>(), [new UserValidator<ApplicationUser>()], [],
-                new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), null!, NullLogger<UserManager<ApplicationUser>>.Instance);
+                new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), _identityServices, NullLogger<UserManager<ApplicationUser>>.Instance);
             var writer = new JitProvisioningService(writerUsers, writerDb, Options.Create(new ExternalLoginOptions()), CreateNativeFields(writerDb));
             var updated = await writer.ProvisionExternalUserAsync(new()
             {
@@ -294,7 +298,7 @@ public sealed class ProofProvisioningTests : IDisposable
         await db.Database.EnsureCreatedAsync();
         using var users = new UserManager<ApplicationUser>(new UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>(db),
             Options.Create(new IdentityOptions()), new PasswordHasher<ApplicationUser>(), [new UserValidator<ApplicationUser>()], [],
-            new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), null!, NullLogger<UserManager<ApplicationUser>>.Instance);
+            new UpperInvariantLookupNormalizer(), new IdentityErrorDescriber(), _identityServices, NullLogger<UserManager<ApplicationUser>>.Instance);
         var policies = CreateNativeFields(db);
         var config = await policies.GetMappingsAsync();
         await policies.SetMappingsAsync(new(config.Revision, config.Mappings, config.FirstNameFallback,
@@ -620,7 +624,7 @@ public sealed class ProofProvisioningTests : IDisposable
             new UserStore<ApplicationUser, ApplicationRole, ApplicationDbContext, Guid>(_db),
             Options.Create(new IdentityOptions()), new PasswordHasher<ApplicationUser>(),
             [new UserValidator<ApplicationUser>()], [], new UpperInvariantLookupNormalizer(),
-            new IdentityErrorDescriber(), null!, NullLogger<UserManager<ApplicationUser>>.Instance);
+            new IdentityErrorDescriber(), _identityServices, NullLogger<UserManager<ApplicationUser>>.Instance);
         var externalOptions = Options.Create(new ExternalLoginOptions { AutoProvisionDefaultRole = null });
         _jit = new JitProvisioningService(_users,
             _db,
@@ -642,6 +646,7 @@ public sealed class ProofProvisioningTests : IDisposable
     {
         _users.Dispose();
         _db.Dispose();
+        _identityServices.Dispose();
     }
 
     [Theory]

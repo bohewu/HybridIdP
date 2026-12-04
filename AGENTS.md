@@ -2,7 +2,7 @@
 
 ## Project Context
 
-HybridAuth IdP is a .NET 10+ Identity Provider built with ASP.NET Core, OpenIddict, EF Core, Razor Pages, and Vue 3/Vite.
+HybridAuth IdP is a .NET 11 Identity Provider built with ASP.NET Core, OpenIddict, EF Core, Razor Pages, and Vue 3/Vite.
 
 Read `README.md` first for the current project overview, then use the docs under `docs/` for deeper context. Do not start implementation or review without reading the task-relevant documents below.
 
