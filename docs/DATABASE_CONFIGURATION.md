@@ -2,6 +2,8 @@
 
 > HybridIdP 支援雙資料庫：**Microsoft SQL Server** 與 **PostgreSQL**。本文件說明如何設定、切換、部署資料庫。
 
+內建 PostgreSQL 的小版更新、17 升 19 與回復步驟請見 [PostgreSQL 升級指南](POSTGRESQL_UPGRADE.md)。
+
 ## 📋 目錄
 
 API usage policy adds two non-null, false-default columns to `ApiResources`:
@@ -624,7 +626,7 @@ npm test
 
 ### 使用 `update-db.ps1` 腳本
 
-位於 `deployment/` 目錄下的 `update-db.ps1` 會設定本次執行所需的環境變數，並呼叫應用程式的 `--migrate-only` 入口。需要 .NET 10 SDK；不需要 Docker、`dotnet-ef`、網站 issuer 或 PFX 憑證。
+位於 `deployment/` 目錄下的 `update-db.ps1` 會設定本次執行所需的環境變數，並呼叫應用程式的 `--migrate-only` 入口。需要 .NET 11 SDK；不需要 Docker、`dotnet-ef`、網站 issuer 或 PFX 憑證。
 
 目前 checkout 決定 migration 版本，連線字串決定目標資料庫。執行前請確認已有可還原的備份，且本機可連線至目標資料庫。腳本只更新 schema，不執行 seed、不啟動網站、不部署或重啟現有 IdP。
 

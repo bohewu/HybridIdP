@@ -434,6 +434,10 @@ readiness check until successful, then verify JSON discovery at the configured
 public issuer's `/.well-known/openid-configuration` using its trusted HTTPS
 certificate before signing in.
 
+For an existing bundled PostgreSQL deployment, see the
+[engine upgrade and rollback procedure](POSTGRESQL_UPGRADE.md) before
+changing the PostgreSQL major version.
+
 Readiness must match the topology: Nginx mode uses `nginx-service` as above;
 split-host local-Nginx modes use `nginx-gateway` in the same command. Internal
 direct mode uses `curl --fail --header "Host: $public_authority" http://localhost:8080/health/ready`; split-host
@@ -638,14 +642,12 @@ docker compose -f docker-compose.nginx.yml -f docker-compose.local-ports.yml --e
 ### Nginx-only image upgrade
 
 The three Nginx modes pin the official multi-platform OCI index
-`nginx:1.31.9-alpine@sha256:90b6bd2aec278b16b98221d64deb1d6d35d164567f507ab0716e6053878315aa`.
-Nginx released 1.31.9 on November 18, 2026 with security fixes across its
-resolver, HTTP/2 and HTTP/3 implementations, TLS 1.3 request handling, and
-other modules. See the official [release news](https://nginx.org/news.html)
+`nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae`.
+Nginx released 1.31.10 on November 23, 2026 with a fix for excessive CPU usage when TLS 1.3 early data is enabled (CVE-2026-132779). See the official [release news](https://nginx.org/news.html)
 and [security advisories](https://nginx.org/en/security_advisories.html)
 for the full list and affected versions.
 
-This image-only update needs no database migration or new environment key.
+This update needs no database migration or new environment key.
 Preserve the existing `.env`, database and Redis data, Data Protection keys,
 signing/encryption and TLS certificates, public origin, network settings and
 mounts. Do not rerun setup or regenerate keys. After approval, run the following
@@ -741,7 +743,7 @@ When `DatabaseMigration__ApplyOnStartup=false`, a normal application startup ins
 
 To roll back, roll back the application image separately. Do not automatically run EF Core `Down` migrations. Restore the database from the verified operator backup only when a schema rollback is genuinely required.
 
-For a schema-only update from a Windows source checkout with the .NET 10 SDK,
+For a schema-only update from a Windows source checkout with the .NET 11 SDK,
 use `deployment/update-db.ps1`. The checkout supplies the migration version;
 the connection string selects the target database. Confirm a restorable backup
 and database connectivity first. This path does not require Docker, `dotnet-ef`,
