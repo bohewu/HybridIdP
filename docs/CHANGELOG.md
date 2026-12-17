@@ -13,7 +13,7 @@ This file tracks notable changes and releases for HybridAuth IdP.
   [unzipper advisory](https://github.com/advisories/GHSA-2756-j7rr-9464).
 - Update the ASP.NET Core image and EF Core packages to 11.0.1. Pin the
   patched CBOR and cryptography libraries and update the WebSocket dependencies.
-- Update the three Nginx templates to 1.31.10-alpine by digest.
+- Update the three Nginx templates to 1.31.11-alpine by digest.
 
 ### Fixed
 

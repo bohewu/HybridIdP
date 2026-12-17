@@ -642,10 +642,8 @@ docker compose -f docker-compose.nginx.yml -f docker-compose.local-ports.yml --e
 ### Nginx-only image upgrade
 
 The three Nginx modes pin the official multi-platform OCI index
-`nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae`.
-Nginx released 1.31.10 on November 23, 2026 with a fix for excessive CPU usage when TLS 1.3 early data is enabled (CVE-2026-132779). See the official [release news](https://nginx.org/news.html)
-and [security advisories](https://nginx.org/en/security_advisories.html)
-for the full list and affected versions.
+`nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8`.
+For upstream changes and affected versions, see the official [release news](https://nginx.org/news.html) and [security advisories](https://nginx.org/en/security_advisories.html).
 
 This update needs no database migration or new environment key.
 Preserve the existing `.env`, database and Redis data, Data Protection keys,
