@@ -471,6 +471,13 @@ if ! grep -Fq 'return 301 https://${PUBLIC_AUTHORITY}$request_uri;' \
     "$DEPLOYMENT_DIR/nginx/nginx.conf"; then
     fail "fixed-redirect-host" "nginx/nginx.conf"
 fi
+bundled_idp_port=$(sed -nE 's/^[[:space:]]*- ASPNETCORE_URLS=http:\/\/\+:([0-9]+)[[:space:]]*$/\1/p' \
+    "$DEPLOYMENT_DIR/docker-compose.nginx.yml")
+bundled_upstream_port=$(sed -nE 's/^[[:space:]]*server idp-service:([0-9]+);[[:space:]]*$/\1/p' \
+    "$DEPLOYMENT_DIR/nginx/nginx.conf")
+if [[ -z "$bundled_idp_port" || "$bundled_idp_port" != "$bundled_upstream_port" ]]; then
+    fail "bundled-nginx-upstream-port" "docker-compose.nginx.yml"
+fi
 for nginx_compose in \
     docker-compose.nginx.yml \
     docker-compose.splithost-nginx.yml \
