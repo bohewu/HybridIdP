@@ -4,6 +4,28 @@ This file tracks notable changes and releases for HybridAuth IdP.
 
 ## [Unreleased]
 
+## [1.10.2]
+
+### Security
+
+- Pin ExcelJS transitive dependencies to glob 14.0.7 and unzipper 0.12.5.
+  [glob advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) and
+  [unzipper advisory](https://github.com/advisories/GHSA-2756-j7rr-9464).
+- Update the ASP.NET Core image and EF Core packages to 11.0.1. Pin the
+  patched CBOR and cryptography libraries and update the WebSocket dependencies.
+- Update the three Nginx templates to 1.31.10-alpine by digest.
+
+### Fixed
+
+- Keep checkboxes and radio buttons visible in the client form.
+
+### Upgrade
+
+- The bundled PostgreSQL image stays on version 17 and advances to 17.12.
+  PostgreSQL 19 is a separate opt-in upgrade.
+- An up-to-date 1.10.1 database needs no new EF migration or environment key.
+  See the [1.10.2 upgrade notes](RELEASE_READINESS.md#1102-release-readiness).
+
 ## [1.10.1] - 2026-11-20
 
 ### Security
