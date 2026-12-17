@@ -30,7 +30,7 @@ RUN test -f /src/Web.IdP/wwwroot/dist/.vite/manifest.json
 
 RUN dotnet publish Web.IdP/Web.IdP.csproj -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1@sha256:5cc5fe85eb117efd296c76547c44d24ff2aea1e90000a881f0a1c15748efda60 AS final
 
 WORKDIR /app
 COPY --from=backend-publish /app/publish ./

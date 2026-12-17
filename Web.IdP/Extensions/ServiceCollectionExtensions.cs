@@ -441,7 +441,11 @@ public static class ServiceCollectionExtensions
             else
             {
                 options.UseSqlServer(connectionString, sqlOptions =>
-                    sqlOptions.MigrationsAssembly("Infrastructure.Migrations.SqlServer"));
+                {
+                    // Preserve SQL Server 2019 dialect compatibility under EF Core 11 (default changed to 160).
+                    sqlOptions.UseCompatibilityLevel(150);
+                    sqlOptions.MigrationsAssembly("Infrastructure.Migrations.SqlServer");
+                });
             }
             options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
             options.UseOpenIddict<Guid>();

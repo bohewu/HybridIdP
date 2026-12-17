@@ -3,6 +3,23 @@
 Image publication and production deployment are separate operations. Older
 upgrade requirements below remain applicable to cumulative upgrades.
 
+## 1.10.2 release readiness
+
+The baseline is published [1.10.1](https://github.com/bohewu/HybridIdP/releases/tag/v1.10.1).
+See the [1.10.2 changelog](CHANGELOG.md#1102) for the platform and security updates.
+
+- The SQL Server and PostgreSQL EF migration files are unchanged from 1.10.1.
+  Check applied migration IDs before upgrading. Keep the existing database,
+  environment values, certificates, Redis settings and Data Protection keys.
+- The standard Compose files pin PostgreSQL 17.12. To opt into PostgreSQL 19,
+  follow the [major-version upgrade procedure](POSTGRESQL_UPGRADE.md), with a
+  separate data volume and a verified backup.
+- The three repository Nginx templates pin 1.31.10-alpine. Deployments with an
+  independently managed reverse proxy follow that proxy's upgrade procedure.
+- Use the approved application's immutable image digest and the
+  [existing Compose procedure](DEPLOYMENT_GUIDE.md). Verify OIDC discovery and
+  sign-in through the existing proxy after deployment.
+
 ## 1.10.1 release readiness
 
 The baseline is published [1.10.0](https://github.com/bohewu/HybridIdP/releases/tag/v1.10.0).
