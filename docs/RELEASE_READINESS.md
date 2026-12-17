@@ -14,7 +14,7 @@ See the [1.10.2 changelog](CHANGELOG.md#1102) for the platform and security upda
 - The standard Compose files pin PostgreSQL 17.12. To opt into PostgreSQL 19,
   follow the [major-version upgrade procedure](POSTGRESQL_UPGRADE.md), with a
   separate data volume and a verified backup.
-- The three repository Nginx templates pin 1.31.10-alpine. Deployments with an
+- The three repository Nginx templates pin 1.31.11-alpine. Deployments with an
   independently managed reverse proxy follow that proxy's upgrade procedure.
 - Use the approved application's immutable image digest and the
   [existing Compose procedure](DEPLOYMENT_GUIDE.md). Verify OIDC discovery and
