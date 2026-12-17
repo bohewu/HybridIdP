@@ -35,6 +35,8 @@ public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<Applicati
             
             optionsBuilder.UseSqlServer(connectionString, sqlOptions =>
             {
+                // Preserve SQL Server 2019 dialect compatibility under EF Core 11 (default changed to 160).
+                sqlOptions.UseCompatibilityLevel(150);
                 sqlOptions.MigrationsAssembly("Infrastructure.Migrations.SqlServer");
             });
         }
