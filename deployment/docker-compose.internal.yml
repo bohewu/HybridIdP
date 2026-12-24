@@ -76,7 +76,7 @@ services:
         max-file: "10"
 
   postgres-service:
-    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     environment:
       POSTGRES_DB: hybridauth_idp
       POSTGRES_USER: ${POSTGRES_USER:-user}
